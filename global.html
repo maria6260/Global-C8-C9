@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Modelado de Probabilidades Continuas</title>
+  <link rel="stylesheet" href="global.css">
+  <script src="global.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Simulación y Modelado de Distribuciones</h1>
+    <nav>
+      <button onclick="setMode('simulation')">Modo Simulación</button>
+      <button onclick="setMode('data')">Modo Modelado de Datos</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="simulation" class="mode">
+      <h2>Simulación de Distribuciones</h2>
+      <label>Distribución:
+        <select id="distribution" onchange="updateDistribution()">
+          <option value="uniform">Uniforme</option>
+          <option value="triangular">Triangular</option>
+          <option value="normal">Normal</option>
+        </select>
+      </label>
+      <div id="parameters"></div>
+      <canvas id="pdfCanvas" width="600" height="400"></canvas>
+      <div id="probabilityResults"></div>
+    </section>
+
+    <section id="data" class="mode hidden">
+      <h2>Modelado con Datos</h2>
+      <input type="file" id="dataUpload" accept=".csv">
+      <label>Distribución a ajustar:
+        <select id="fitDistribution">
+          <option value="uniform">Uniforme</option>
+          <option value="triangular">Triangular</option>
+          <option value="normal">Normal</option>
+        </select>
+      </label>
+      <button onclick="fitData()">Ajustar</button>
+      <canvas id="fitCanvas" width="600" height="400"></canvas>
+      <div id="fitResults"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto C8-C10 | Desplegado en GitHub Pages</p>
+  </footer>
+</body>
+</html>
